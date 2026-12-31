@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b14">
+<meta name="description" content="Fractal Worlds — галерея авторских фрактальных обоев для телефонов и компьютеров.">
+<title>Fractal Worlds — Gallery</title>
+<style>
+:root{color-scheme:dark;--bg:#090b14;--panel:#111725;--panel2:#161f31;--line:#28344b;--text:#eef2ff;--muted:#9aa8c3;--accent:#a18cff;--mint:#68dfc7;--gold:#edc58b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 70% 0%,#252044 0,transparent 36%),radial-gradient(ellipse at 0% 40%,#102b35 0,transparent 30%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}.shell{width:min(1240px,calc(100% - 40px));margin:auto}
+.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;background:#090b14c9;backdrop-filter:blur(16px);position:sticky;top:0;z-index:10;padding:0 max(20px,calc((100vw - 1240px)/2))}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:38px;height:38px;border-radius:13px;background:conic-gradient(from 25deg,#66dec7,#728aff,#c38aff,#f4c27e,#66dec7);box-shadow:0 0 28px #a18cff55;position:relative}.mark:after{content:"";position:absolute;inset:8px;border:2px solid #101524;border-radius:50%}.brandname{font-weight:850;letter-spacing:.14em;font-size:13px}.brandtag{color:var(--muted);font-size:10px;letter-spacing:.08em}.nav{display:flex;align-items:center;gap:22px;color:#c5cee2;font-size:13px}.nav a:hover{color:#fff}.nav .donate-link{color:var(--gold)}
+.hero{padding:76px 0 48px;display:grid;grid-template-columns:1.15fr .85fr;gap:38px;align-items:center}.eyebrow{display:flex;align-items:center;gap:9px;color:var(--mint);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}.eyebrow:before{content:"";width:24px;height:1px;background:var(--mint)}h1{font-size:clamp(38px,5vw,68px);line-height:1.02;letter-spacing:-.055em;margin:19px 0 18px;font-weight:850}.gradient-text{background:linear-gradient(100deg,#eeeaff 10%,#a997ff 52%,#6fe1ca 100%);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:#aab5cd;max-width:620px;font-size:16px;margin:0}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:27px}.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:1px solid #ffffff20;background:#1a2437;border-radius:12px;padding:11px 16px;font-weight:750;font-size:13px;color:#eff3ff}.btn:hover{border-color:#9c8cff;background:#242d45}.btn.primary{background:linear-gradient(130deg,#7569db,#9277dc);border-color:#b4a8ff;color:#fff;box-shadow:0 8px 26px #7667d633}.hero-art{min-height:290px;position:relative;border:1px solid #ffffff1b;border-radius:26px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#7149a7 0,#27335e 25%,#101b33 52%,#090d18 78%);box-shadow:0 30px 80px #0007}.hero-art:before,.hero-art:after{content:"";position:absolute;border-radius:50%;filter:blur(1px);border:1px solid #c6b3ff66;inset:12% 18%;transform:rotate(-25deg) scaleX(.7);box-shadow:0 0 45px #a28aff55,inset 0 0 55px #4bd8ca30}.hero-art:after{inset:24% 7%;transform:rotate(38deg) scaleY(.65);border-color:#66e2d066;box-shadow:0 0 65px #69e5d955}.orb{position:absolute;width:135px;height:135px;left:calc(50% - 67px);top:calc(50% - 67px);border-radius:50%;background:conic-gradient(#67e1cb,#9b75ec,#ffcb88,#6a8fff,#67e1cb);filter:blur(18px);opacity:.62}.hero-note{position:absolute;bottom:18px;left:20px;right:20px;display:flex;justify-content:space-between;color:#d7dcf0;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.stats{display:flex;gap:26px;margin-top:30px}.stat strong{display:block;font-size:20px}.stat span{color:var(--muted);font-size:11px}
+.section{padding:32px 0 68px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}.kicker{color:var(--mint);font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:800}.section h2{font-size:clamp(25px,3vw,34px);line-height:1.15;margin:7px 0 0;letter-spacing:-.035em}.section-sub{color:var(--muted);font-size:13px;max-width:480px;margin:0}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 18px}.search{flex:1;min-width:220px;background:#111827;border:1px solid var(--line);border-radius:11px;padding:11px 13px;color:var(--text);outline:none}.search:focus,select:focus{border-color:#9284ec}.filter{background:#111827;border:1px solid var(--line);border-radius:11px;padding:10px 12px;color:var(--text);min-width:150px}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:22px}.chip{padding:7px 11px;background:#121a2a;border:1px solid #28344b;color:#b9c5df;border-radius:999px;font-size:11px}.chip.active,.chip:hover{background:#332d57;border-color:#8578df;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.asset{background:linear-gradient(160deg,#141e30,#0e1421);border:1px solid #28344b;border-radius:17px;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}.asset:hover{transform:translateY(-4px);border-color:#8174d2;box-shadow:0 18px 40px #0005}.asset-image{aspect-ratio:4/5;background:radial-gradient(circle at 50% 35%,#263c59,#101827 70%);position:relative;overflow:hidden;display:block}.asset-image img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .5s}.asset:hover .asset-image img{transform:scale(1.035)}.asset-image .missing{position:absolute;inset:0;display:grid;place-items:center;color:#8e9bb6;font-size:12px;letter-spacing:.12em;text-transform:uppercase}.asset-badge{position:absolute;top:12px;left:12px;padding:5px 8px;border-radius:999px;background:#080d18bb;border:1px solid #ffffff26;color:#dce4f7;font-size:9px;backdrop-filter:blur(8px)}.asset-info{padding:14px 15px 15px}.asset-title{display:flex;justify-content:space-between;gap:10px;align-items:start}.asset-title h3{margin:0;font-size:15px;line-height:1.3}.asset-code{color:#8291ad;font-size:10px;white-space:nowrap}.asset-meta{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0 12px}.tag{color:#aebbd4;background:#1a263b;padding:4px 7px;border-radius:6px;font-size:10px}.asset-actions{display:flex;gap:8px}.asset-actions .btn{flex:1;padding:8px 10px;font-size:11px}.asset-empty{grid-column:1/-1;border:1px dashed #3b4862;border-radius:17px;padding:50px 20px;text-align:center;background:#11182788}.asset-empty strong{font-size:17px}.asset-empty p{color:var(--muted);font-size:13px;margin:7px auto 0;max-width:490px}
+.collections{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.collection{padding:20px;border-radius:16px;border:1px solid #ffffff19;background:linear-gradient(135deg,#191c35,#101b2a);min-height:145px}.collection:nth-child(2){background:linear-gradient(135deg,#2b1d38,#101b2a)}.collection:nth-child(3){background:linear-gradient(135deg,#12343a,#101b2a)}.collection small{color:#a9b5cf;letter-spacing:.14em;text-transform:uppercase;font-size:9px}.collection h3{margin:14px 0 5px;font-size:18px}.collection p{margin:0;color:#aab6cd;font-size:12px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.info-card{padding:24px;border:1px solid #29364e;border-radius:18px;background:#111827b8}.info-card h3{margin:0 0 9px;font-size:18px}.info-card p{color:var(--muted);font-size:13px;margin:0}.donate{display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center;background:linear-gradient(120deg,#1b1b35,#11262d);border:1px solid #56517c;border-radius:20px;padding:24px}.donate h2{font-size:25px;margin:6px 0 8px}.donate p{color:#b4bfd5;max-width:580px;font-size:13px;margin:0}.qr-box{width:164px;height:164px;background:#f7f7f8;color:#1b2230;border-radius:14px;padding:10px;display:grid;place-items:center;overflow:hidden}.qr-box img{display:none;width:100%;height:100%;object-fit:contain}.qr-placeholder{text-align:center;font-size:10px;line-height:1.45;color:#263047}.qr-placeholder strong{display:block;font-size:31px;margin-bottom:6px}.donate-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.footer{border-top:1px solid #ffffff14;padding:25px 0 35px;color:#8794ad;font-size:11px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;z-index:30;background:#03050bf0;display:none;align-items:center;justify-content:center;padding:24px}.modal.open{display:flex}.modal-box{width:min(1100px,100%);max-height:92vh;overflow:auto;background:#111827;border:1px solid #35435d;border-radius:19px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(270px,.7fr);position:relative}.modal-image{background:#070b14;display:grid;place-items:center;min-height:420px}.modal-image img{max-width:100%;max-height:88vh;object-fit:contain}.modal-info{padding:28px}.modal-info h2{font-size:25px;margin:8px 0}.modal-info p{color:var(--muted);font-size:13px}.modal-close{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;border:1px solid #ffffff33;background:#111827;color:#fff;font-size:20px;z-index:2}.modal-tags{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
+.hidden{display:none!important}.loading{color:var(--muted);padding:30px}.notice{font-size:11px;color:#91a0b9;margin-top:12px}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:50px}.hero-art{min-height:240px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.collections{grid-template-columns:1fr 1fr}.nav{gap:12px}}
+@media(max-width:600px){.shell{width:min(100% - 28px,1240px)}.topbar{height:64px;padding:0 14px}.brandtag{display:none}.brandname{font-size:11px}.nav{gap:11px;font-size:11px}.nav a:nth-child(2){display:none}.hero{padding:42px 0 30px;gap:22px}.hero p{font-size:14px}.hero-art{min-height:200px}.stats{gap:17px}.stat strong{font-size:17px}.section{padding:24px 0 45px}.section-head{display:block}.section-sub{margin-top:8px}.grid{grid-template-columns:1fr 1fr;gap:10px}.asset-info{padding:10px}.asset-title h3{font-size:12px}.asset-code{display:none}.asset-actions{flex-direction:column}.asset-actions .btn{width:100%}.collections{grid-template-columns:1fr}.about-grid{grid-template-columns:1fr}.donate{grid-template-columns:1fr}.qr-box{width:145px;height:145px}.modal{padding:9px}.modal-box{grid-template-columns:1fr}.modal-image{min-height:240px;max-height:55vh}.modal-image img{max-height:55vh}.modal-info{padding:18px}.footer{display:block}.footer span{display:block;margin:5px 0}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Fractal Worlds home"><span class="mark"></span><span><span class="brandname">FRACTAL WORLDS</span><span class="brandtag">MATHEMATICAL ART · WALLPAPERS</span></span></a>
+  <nav class="nav"><a href="#gallery">Галерея</a><a href="#about">О проекте</a><a class="donate-link" href="#donate">Поддержать ↗</a></nav>
+</header>
+<main id="top" class="shell">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Digital art collection</div>
+      <h1>Математика,<br><span class="gradient-text">превращённая в искусство.</span></h1>
+      <p>Авторские фрактальные композиции для экранов смартфонов и компьютеров. Исследуй коллекции, выбирай настроение и находи обои для своего цифрового пространства.</p>
+      <div class="hero-actions"><a class="btn primary" href="#gallery">Смотреть галерею <span>↘</span></a><a class="btn" href="#donate">Поддержать проект</a></div>
+      <div class="stats"><div class="stat"><strong id="statWorks">—</strong><span>работ в галерее</span></div><div class="stat"><strong>4K</strong><span>максимальный формат</span></div><div class="stat"><strong>∞</strong><span>математических миров</span></div></div>
+    </div>
+    <div class="hero-art" aria-label="Абстрактная декоративная фрактальная композиция"><span class="orb"></span><div class="hero-note"><span>Infinite patterns</span><span>FW / 001</span></div></div>
+  </section>
+
+  <section id="gallery" class="section">
+    <div class="section-head"><div><div class="kicker">Explore the collection</div><h2>Галерея работ</h2></div><p class="section-sub">Выбирай по формату, семейству или коллекции. Открой работу, чтобы увидеть детали и перейти к покупке.</p></div>
+    <div class="toolbar"><input id="search" class="search" type="search" placeholder="Поиск: космос, Жюлиа, золото…"><select id="formatFilter" class="filter"><option value="all">Все форматы</option><option value="phone">Для телефона</option><option value="desktop">Для компьютера</option><option value="square">Квадратные</option></select><select id="familyFilter" class="filter"><option value="all">Все семейства</option></select><select id="sortFilter" class="filter"><option value="featured">Сначала избранное</option><option value="newest">Сначала новые</option><option value="title">По названию</option></select></div>
+    <div id="collectionChips" class="chips"><button class="chip active" data-collection="all">Все коллекции</button></div>
+    <div id="galleryGrid" class="grid"><div class="loading">Загружаю галерею…</div></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">Curated worlds</div><h2>Коллекции</h2></div><p class="section-sub">Каждая серия — единая художественная идея, раскрытая в нескольких композициях и цветовых решениях.</p></div>
+    <div class="collections">
+      <article class="collection"><small>Collection 001</small><h3>Cosmic Depths</h3><p>Космос, туманности, звёздные спирали и глубокие оттенки.</p></article>
+      <article class="collection"><small>Collection 002</small><h3>Liquid Geometry</h3><p>Переливы, органические формы, хром и текучая геометрия.</p></article>
+      <article class="collection"><small>Collection 003</small><h3>Dark Matter</h3><p>Контрастные структуры, тёмные пространства и неоновые акценты.</p></article>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="section-head"><div><div class="kicker">About Fractal Worlds</div><h2>Не просто обои. Целые миры.</h2></div></div>
+    <div class="about-grid">
+      <article class="info-card"><h3>О проекте</h3><p>Fractal Worlds — независимый арт-проект о красоте математических форм. Каждая работа создаётся процедурно, подбирается вручную и проходит подготовку под конкретные экраны.</p></article>
+      <article class="info-card"><h3>Как приобрести</h3><p>Галерея показывает работы и помогает выбрать коллекцию. Полноразмерные файлы и коммерческие наборы размещаются в магазине Getly. Кнопка покупки в карточке ведёт непосредственно к товару.</p></article>
+    </div>
+  </section>
+
+  <section id="donate" class="section">
+    <div class="donate">
+      <div><div class="kicker">Support independent art</div><h2>Помоги создавать новые миры</h2><p>Если тебе нравятся работы Fractal Worlds, поддержи развитие проекта. Донаты помогают выпускать новые коллекции, улучшать инструменты и экспериментировать с математическими формами.</p><div class="donate-actions"><a id="donateButton" class="btn primary hidden" href="#" target="_blank" rel="noopener noreferrer">Поддержать проект ↗</a><a class="btn" href="#gallery">Вернуться в галерею</a></div><div class="notice">QR-код и ссылка на донат настраиваются в data/settings.json.</div></div>
+      <div class="qr-box"><img id="donationQr" src="" alt="QR-код для донатов"><div id="qrPlaceholder" class="qr-placeholder"><strong>＋</strong>Добавь QR-код в<br>assets/donations/donation-qr.png</div></div>
+    </div>
+  </section>
+  <footer class="footer"><span>© <span id="year"></span> FRACTAL WORLDS · Original mathematical art</span><span>Made with curiosity, mathematics and light.</span></footer>
+</main>
+
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box"><button id="modalClose" class="modal-close" aria-label="Закрыть">×</button><div class="modal-image"><img id="modalImage" src="" alt=""></div><div class="modal-info"><div class="kicker" id="modalCollection"></div><h2 id="modalTitle"></h2><p id="modalDescription"></p><div id="modalTags" class="modal-tags"></div><p id="modalSpecs"></p><a id="modalBuy" class="btn primary hidden" href="#" target="_blank" rel="noopener noreferrer">Открыть товар на Getly ↗</a><div id="modalNoBuy" class="notice">Ссылка на товар скоро появится.</div></div></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var items=[],settings={},activeCollection='all';
+var $=function(id){return document.getElementById(id);};
+var fallbackSettings={donationQr:'assets/donations/donation-qr.png',donationUrl:'',getlyStoreUrl:'',instagramUrl:'',pinterestUrl:''};
+function safeText(value){return String(value==null?'':value);}
+function tagsFor(item){return Array.isArray(item.tags)?item.tags:[];}
+function allText(item){return [item.title,item.collection,item.family,item.palette,item.description].concat(tagsFor(item)).join(' ').toLowerCase();}
+function formatLabel(value){return value==='phone'?'Телефон':value==='desktop'?'Компьютер':value==='square'?'Квадрат':'Обои';}
+function buildFilters(){
+ var families=Array.from(new Set(items.map(function(x){return x.family;}).filter(Boolean))).sort();
+ $('familyFilter').innerHTML='<option value="all">Все семейства</option>'+families.map(function(x){return '<option value="'+escapeHtml(x)+'">'+escapeHtml(x)+'</option>';}).join('');
+ var collections=Array.from(new Set(items.map(function(x){return x.collection;}).filter(Boolean))).sort();
+ $('collectionChips').innerHTML='<button class="chip '+(activeCollection==='all'?'active':'')+'" data-collection="all">Все коллекции</button>'+collections.map(function(x){return '<button class="chip '+(activeCollection===x?'active':'')+'" data-collection="'+escapeHtml(x)+'">'+escapeHtml(x)+'</button>';}).join('');
+ Array.from($('collectionChips').querySelectorAll('[data-collection]')).forEach(function(button){button.addEventListener('click',function(){activeCollection=button.dataset.collection;buildFilters();render();});});
+}
+function escapeHtml(value){return safeText(value).replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];});}
+function card(item){
+ var image=escapeHtml(item.preview||'');
+ var title=escapeHtml(item.title||'Untitled');
+ var meta=[item.family,item.resolution,item.palette].filter(Boolean).map(function(x){return '<span class="tag">'+escapeHtml(x)+'</span>';}).join('');
+ var buy=item.getlyUrl?'<a class="btn primary" href="'+escapeHtml(item.getlyUrl)+'" target="_blank" rel="noopener noreferrer">Купить ↗</a>':'<span class="btn">Скоро на Getly</span>';
+ return '<article class="asset"><button class="asset-image" type="button" data-open="'+escapeHtml(item.id)+'" aria-label="Открыть '+title+'"><img src="'+image+'" alt="'+title+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'"><span class="missing" style="display:none">Preview not found</span><span class="asset-badge">'+formatLabel(item.format)+'</span></button><div class="asset-info"><div class="asset-title"><h3>'+title+'</h3><span class="asset-code">'+escapeHtml(item.id||'')+'</span></div><div class="asset-meta">'+meta+'</div><div class="asset-actions"><button class="btn" type="button" data-open="'+escapeHtml(item.id)+'">Подробнее</button>'+buy+'</div></div></article>';
+}
+function render(){
+ var q=$('search').value.trim().toLowerCase(),format=$('formatFilter').value,family=$('familyFilter').value,sort=$('sortFilter').value;
+ var list=items.filter(function(item){return (!q||allText(item).indexOf(q)>=0)&&(format==='all'||item.format===format)&&(family==='all'||item.family===family)&&(activeCollection==='all'||item.collection===activeCollection);});
+ if(sort==='title')list.sort(function(a,b){return safeText(a.title).localeCompare(safeText(b.title));});
+ else if(sort==='newest')list.sort(function(a,b){return safeText(b.date).localeCompare(safeText(a.date));});
+ else list.sort(function(a,b){return Number(!!b.featured)-Number(!!a.featured)||safeText(b.date).localeCompare(safeText(a.date));});
+ $('statWorks').textContent=String(items.length);
+ $('galleryGrid').innerHTML=list.length?list.map(card).join(''):'<div class="asset-empty"><strong>'+(items.length?'По этому запросу ничего не найдено':'Галерея готовится к открытию')+'</strong><p>'+(items.length?'Измени фильтры или попробуй другой запрос.':'Здесь появятся первые коллекции Fractal Worlds. Новые работы будут добавляться через data/works.json и папку assets/previews/.')+'</p></div>';
+ Array.from($('galleryGrid').querySelectorAll('[data-open]')).forEach(function(button){button.addEventListener('click',function(){openModal(button.dataset.open);});});
+}
+function openModal(id){
+ var item=items.find(function(x){return x.id===id;});if(!item)return;
+ $('modalImage').src=item.preview||'';$('modalImage').alt=item.title||'';
+ $('modalCollection').textContent=item.collection||'Fractal Worlds';
+ $('modalTitle').textContent=item.title||'Untitled';
+ $('modalDescription').textContent=item.description||'Авторская фрактальная композиция.';
+ $('modalTags').innerHTML=tagsFor(item).map(function(x){return '<span class="tag">'+escapeHtml(x)+'</span>';}).join('');
+ $('modalSpecs').textContent=[formatLabel(item.format),item.resolution,item.family,item.palette].filter(Boolean).join(' · ');
+ $('modalBuy').classList.toggle('hidden',!item.getlyUrl);$('modalNoBuy').classList.toggle('hidden',!!item.getlyUrl);
+ if(item.getlyUrl)$('modalBuy').href=item.getlyUrl;
+ $('modal').classList.add('open');document.body.style.overflow='hidden';
+}
+function closeModal(){$('modal').classList.remove('open');document.body.style.overflow='';}
+function loadSettings(data){
+ settings=Object.assign({},fallbackSettings,data||{});
+ var qr=$('donationQr');qr.src=settings.donationQr||fallbackSettings.donationQr;
+ qr.onload=function(){$('qrPlaceholder').classList.add('hidden');qr.style.display='block';};
+ qr.onerror=function(){qr.style.display='none';$('qrPlaceholder').classList.remove('hidden');};
+ if(settings.donationUrl){$('donateButton').href=settings.donationUrl;$('donateButton').classList.remove('hidden');}
+ $('year').textContent=String(new Date().getFullYear());
+}
+Promise.all([fetch('data/works.json').then(function(r){if(!r.ok)throw new Error('works');return r.json();}),fetch('data/settings.json').then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
+.then(function(result){items=Array.isArray(result[0])?result[0]:(Array.isArray(result[0].items)?result[0].items:[]);loadSettings(result[1]);buildFilters();render();})
+.catch(function(){items=[];loadSettings({});buildFilters();render();});
+['search','formatFilter','familyFilter','sortFilter'].forEach(function(id){$(id).addEventListener(id==='search'?'input':'change',render);});
+$('modalClose').addEventListener('click',closeModal);$('modal').addEventListener('click',function(e){if(e.target===$('modal'))closeModal();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+})();
+</script>
+</body>
+</html>
