@@ -155,7 +155,9 @@ async function publishQueue(){
 async function saveSettings(){
  if(busy||!token)return;busy=true;$('saveSettings').disabled=true;status('settingsStatus','Сохраняю настройки…');
  try{
-  await readSettings();
+  const freshSettingsFile=await getRepoFile('data/settings.json');
+  settingsSha=freshSettingsFile.sha;
+  settings=JSON.parse(decodeBase64Utf8(freshSettingsFile.content));
   let qrPath=settings.donationQr||'assets/donations/donation-qr.png';
   const qr=$('qrFile').files[0];
   if(qr){
