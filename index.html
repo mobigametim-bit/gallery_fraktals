@@ -43,8 +43,8 @@ a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cur
   </section>
 
   <section id="gallery" class="section">
-    <div class="section-head"><div><div class="kicker">Explore the collection</div><h2>Галерея работ</h2></div><p class="section-sub">Выбирай по формату, семейству или коллекции. Открой работу, чтобы увидеть детали и перейти к покупке.</p></div>
-    <div class="toolbar"><input id="search" class="search" type="search" placeholder="Поиск: космос, Жюлиа, золото…"><select id="formatFilter" class="filter"><option value="all">Все форматы</option><option value="phone">Для телефона</option><option value="desktop">Для компьютера</option><option value="square">Квадратные</option></select><select id="familyFilter" class="filter"><option value="all">Все семейства</option></select><select id="sortFilter" class="filter"><option value="featured">Сначала избранное</option><option value="newest">Сначала новые</option><option value="title">По названию</option></select></div>
+    <div class="section-head"><div><div class="kicker">Explore the collection</div><h2>Галерея работ</h2></div><p class="section-sub">Выбирай по формату и коллекции. Открой работу, чтобы увидеть детали и перейти к покупке.</p></div>
+    <div class="toolbar"><input id="search" class="search" type="search" placeholder="Поиск: космос, Жюлиа, золото…"><select id="formatFilter" class="filter"><option value="all">Все форматы</option><option value="phone">Для телефона</option><option value="desktop">Для компьютера</option><option value="square">Квадратные</option></select><select id="sortFilter" class="filter"><option value="featured">Сначала избранное</option><option value="newest">Сначала новые</option><option value="title">По названию</option></select></div>
     <div id="collectionChips" class="chips"><button class="chip active" data-collection="all">Все коллекции</button></div>
     <div id="galleryGrid" class="grid"><div class="loading">Загружаю галерею…</div></div>
   </section>
@@ -87,11 +87,9 @@ var $=function(id){return document.getElementById(id);};
 var fallbackSettings={donationQr:'assets/donations/donation-qr.png',donationUrl:'',getlyStoreUrl:'',instagramUrl:'',pinterestUrl:''};
 function safeText(value){return String(value==null?'':value);}
 function tagsFor(item){return Array.isArray(item.tags)?item.tags:[];}
-function allText(item){return [item.title,item.collection,item.family,item.palette,item.description].concat(tagsFor(item)).join(' ').toLowerCase();}
+function allText(item){return [item.title,item.collection,item.description].concat(tagsFor(item)).join(' ').toLowerCase();}
 function formatLabel(value){return value==='phone'?'Телефон':value==='desktop'?'Компьютер':value==='square'?'Квадрат':'Обои';}
 function buildFilters(){
- var families=Array.from(new Set(items.map(function(x){return x.family;}).filter(Boolean))).sort();
- $('familyFilter').innerHTML='<option value="all">Все семейства</option>'+families.map(function(x){return '<option value="'+escapeHtml(x)+'">'+escapeHtml(x)+'</option>';}).join('');
  var collections=Array.from(new Set(items.map(function(x){return x.collection;}).filter(Boolean))).sort();
  $('collectionChips').innerHTML='<button class="chip '+(activeCollection==='all'?'active':'')+'" data-collection="all">Все коллекции</button>'+collections.map(function(x){return '<button class="chip '+(activeCollection===x?'active':'')+'" data-collection="'+escapeHtml(x)+'">'+escapeHtml(x)+'</button>';}).join('');
  Array.from($('collectionChips').querySelectorAll('[data-collection]')).forEach(function(button){button.addEventListener('click',function(){activeCollection=button.dataset.collection;buildFilters();render();});});
@@ -100,13 +98,13 @@ function escapeHtml(value){return safeText(value).replace(/[&<>"']/g,function(ch
 function card(item){
  var image=escapeHtml(item.preview||'');
  var title=escapeHtml(item.title||'Untitled');
- var meta=[item.family,item.resolution,item.palette].filter(Boolean).map(function(x){return '<span class="tag">'+escapeHtml(x)+'</span>';}).join('');
+ var meta=[item.collection,item.resolution].filter(Boolean).map(function(x){return '<span class="tag">'+escapeHtml(x)+'</span>';}).join('');
  var buy=item.getlyUrl?'<a class="btn primary" href="'+escapeHtml(item.getlyUrl)+'" target="_blank" rel="noopener noreferrer">Купить ↗</a>':'<span class="btn">Скоро на Getly</span>';
  return '<article class="asset"><button class="asset-image" type="button" data-open="'+escapeHtml(item.id)+'" aria-label="Открыть '+title+'"><img src="'+image+'" alt="'+title+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'"><span class="missing" style="display:none">Preview not found</span><span class="asset-badge">'+formatLabel(item.format)+'</span></button><div class="asset-info"><div class="asset-title"><h3>'+title+'</h3><span class="asset-code">'+escapeHtml(item.id||'')+'</span></div><div class="asset-meta">'+meta+'</div><div class="asset-actions"><button class="btn" type="button" data-open="'+escapeHtml(item.id)+'">Подробнее</button>'+buy+'</div></div></article>';
 }
 function render(){
- var q=$('search').value.trim().toLowerCase(),format=$('formatFilter').value,family=$('familyFilter').value,sort=$('sortFilter').value;
- var list=items.filter(function(item){return (!q||allText(item).indexOf(q)>=0)&&(format==='all'||item.format===format)&&(family==='all'||item.family===family)&&(activeCollection==='all'||item.collection===activeCollection);});
+ var q=$('search').value.trim().toLowerCase(),format=$('formatFilter').value,sort=$('sortFilter').value;
+ var list=items.filter(function(item){return (!q||allText(item).indexOf(q)>=0)&&(format==='all'||item.format===format)&&(activeCollection==='all'||item.collection===activeCollection);});
  if(sort==='title')list.sort(function(a,b){return safeText(a.title).localeCompare(safeText(b.title));});
  else if(sort==='newest')list.sort(function(a,b){return safeText(b.date).localeCompare(safeText(a.date));});
  else list.sort(function(a,b){return Number(!!b.featured)-Number(!!a.featured)||safeText(b.date).localeCompare(safeText(a.date));});
@@ -121,7 +119,7 @@ function openModal(id){
  $('modalTitle').textContent=item.title||'Untitled';
  $('modalDescription').textContent=item.description||'Авторская фрактальная композиция.';
  $('modalTags').innerHTML=tagsFor(item).map(function(x){return '<span class="tag">'+escapeHtml(x)+'</span>';}).join('');
- $('modalSpecs').textContent=[formatLabel(item.format),item.resolution,item.family,item.palette].filter(Boolean).join(' · ');
+ $('modalSpecs').textContent=[formatLabel(item.format),item.resolution].filter(Boolean).join(' · ');
  $('modalBuy').classList.toggle('hidden',!item.getlyUrl);$('modalNoBuy').classList.toggle('hidden',!!item.getlyUrl);
  if(item.getlyUrl)$('modalBuy').href=item.getlyUrl;
  $('modal').classList.add('open');document.body.style.overflow='hidden';
@@ -138,7 +136,7 @@ function loadSettings(data){
 Promise.all([fetch('data/works.json').then(function(r){if(!r.ok)throw new Error('works');return r.json();}),fetch('data/settings.json').then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
 .then(function(result){items=Array.isArray(result[0])?result[0]:(Array.isArray(result[0].items)?result[0].items:[]);loadSettings(result[1]);buildFilters();render();})
 .catch(function(){items=[];loadSettings({});buildFilters();render();});
-['search','formatFilter','familyFilter','sortFilter'].forEach(function(id){$(id).addEventListener(id==='search'?'input':'change',render);});
+['search','formatFilter','sortFilter'].forEach(function(id){$(id).addEventListener(id==='search'?'input':'change',render);});
 $('modalClose').addEventListener('click',closeModal);$('modal').addEventListener('click',function(e){if(e.target===$('modal'))closeModal();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
 })();
