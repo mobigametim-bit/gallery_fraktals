@@ -86,7 +86,7 @@ function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;',
 function bytesToBase64(buffer){const bytes=new Uint8Array(buffer);let binary='';const step=0x8000;for(let i=0;i<bytes.length;i+=step)binary+=String.fromCharCode.apply(null,bytes.subarray(i,Math.min(i+step,bytes.length)));return btoa(binary);}
 function decodeBase64Utf8(value){const raw=atob(value.replace(/\s/g,''));const bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);return new TextDecoder().decode(bytes);}
 async function api(path,options={}){
- const res=await fetch(API+path,{method:options.method||'GET',headers:{'Accept':'application/vnd.github+json','Authorization:'+'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28',...(options.body?{'Content-Type':'application/json'}:{})},body:options.body?JSON.stringify(options.body):undefined});
+ const res=await fetch(API+path,{method:options.method||'GET',headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28',...(options.body?{'Content-Type':'application/json'}:{})},body:options.body?JSON.stringify(options.body):undefined});
  let data={};try{data=await res.json();}catch(e){}
  if(!res.ok){const message=data.message||('HTTP '+res.status);throw new Error(message+(res.status===403?' — проверь права токена и лимит GitHub API.':''));}
  return data;
