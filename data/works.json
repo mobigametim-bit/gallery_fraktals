@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "id": "cosmic-depths-01",
+      "title": "Cosmic Depths 01",
+      "collection": "Cosmic Depths",
+      "family": "Julia",
+      "palette": "Amethyst",
+      "format": "phone",
+      "resolution": "2160×3840",
+      "preview": "assets/previews/cosmic-depths-01.webp",
+      "getlyUrl": "",
+      "description": "Краткое описание композиции.",
+      "tags": ["cosmic", "purple", "julia"],
+      "featured": true,
+      "date": "2026-12-31"
+    }
+  ]
+}
