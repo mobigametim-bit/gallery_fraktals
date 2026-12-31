@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#090b14">
+<title>Fractal Worlds — Admin</title>
+<style>
+:root{color-scheme:dark;--bg:#090b14;--panel:#111725;--panel2:#172238;--line:#2b3851;--text:#eef2ff;--muted:#9aa8c3;--accent:#a18cff;--mint:#68dfc7;--red:#ff928f;--gold:#edc58b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#252044 0,transparent 36%),var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit}.shell{width:min(1060px,calc(100% - 32px));margin:auto}.top{height:68px;border-bottom:1px solid #ffffff15;display:flex;align-items:center;justify-content:space-between;padding:0 max(16px,calc((100vw - 1060px)/2));background:#090b14d9;position:sticky;top:0;z-index:5;backdrop-filter:blur(16px)}.brand{font-weight:850;letter-spacing:.14em;font-size:12px}.brand span{color:var(--mint)}.top a{text-decoration:none;color:#b9c5df;font-size:12px}
+h1{font-size:clamp(28px,4vw,43px);letter-spacing:-.04em;margin:28px 0 6px}.lead{color:var(--muted);max-width:760px;margin:0 0 22px}.panel{background:#111725eF;border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 18px 50px #0002}.panel h2{margin:0 0 8px;font-size:16px}.help{font-size:12px;color:var(--muted);margin:5px 0 0}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.grow{flex:1}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field label{font-size:11px;color:#c1cce3;font-weight:650}.field input,.field textarea,.field select{width:100%;background:#0b1220;border:1px solid #35435d;border-radius:9px;color:var(--text);padding:10px 11px;outline:none}.field textarea{min-height:78px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.btn{border:1px solid #ffffff24;background:#1a263b;color:#eff3ff;border-radius:10px;padding:9px 13px;font-weight:700;font-size:12px}.btn:hover{border-color:#9c8cff;background:#27344e}.btn.primary{background:linear-gradient(130deg,#7569db,#9277dc);border-color:#b4a8ff}.btn.danger{color:#ffb1ad;border-color:#70404a;background:#2c1822}.btn:disabled{opacity:.45;cursor:not-allowed}.drop{border:1.5px dashed #657094;border-radius:13px;background:#0d1626;padding:30px;text-align:center;transition:.15s}.drop.drag{border-color:var(--mint);background:#102b2b}.drop strong{display:block;font-size:16px}.drop p{margin:5px 0 14px;color:var(--muted);font-size:12px}.drop input{display:none}.queue{display:grid;gap:12px;margin-top:14px}.queue-item{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:12px;border:1px solid #2b3851;border-radius:13px;background:#0e1625}.thumb{width:120px;aspect-ratio:4/5;object-fit:cover;border-radius:8px;background:#080d17}.q-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}.q-name{font-size:11px;color:var(--muted);overflow-wrap:anywhere}.inline-check{display:flex;align-items:center;gap:6px;font-size:11px;color:#c1cce3}.inline-check input{accent-color:var(--accent)}.status{font-size:12px;color:var(--muted);margin-top:10px;min-height:18px}.status.ok{color:var(--mint)}.status.err{color:var(--red)}.published{display:grid;gap:8px;margin-top:12px}.pub-item{display:flex;gap:10px;align-items:center;border:1px solid #2b3851;border-radius:10px;padding:8px;background:#0d1523}.pub-item img{width:48px;height:58px;object-fit:cover;border-radius:6px;background:#080d17}.pub-item .meta{flex:1;min-width:0}.pub-item strong{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pub-item small{font-size:10px;color:var(--muted)}.danger-note{border:1px solid #715a38;background:#2a2119;color:#f0d09a;border-radius:10px;padding:11px 12px;font-size:11px;margin-top:12px}.hidden{display:none!important}.divider{height:1px;background:#ffffff14;margin:15px 0}.security{background:#101f2a;border:1px solid #31545a;color:#c0e8e2;border-radius:10px;padding:12px;font-size:12px}.token-row{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:end}.token-row input{width:100%;background:#0b1220;border:1px solid #35435d;border-radius:9px;color:var(--text);padding:10px 11px}.footer{padding:18px 0 35px;color:#76849f;font-size:11px}
+@media(max-width:680px){.grid2,.grid3{grid-template-columns:1fr}.queue-item{grid-template-columns:82px minmax(0,1fr);gap:9px}.thumb{width:82px}.token-row{grid-template-columns:1fr 1fr}.token-row input{grid-column:1/-1}.top{padding:0 14px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">FRACTAL <span>WORLDS</span> · ADMIN</div><a href="./">← Открыть публичную галерею</a></header>
+<main class="shell">
+<h1>Управление галереей</h1>
+<p class="lead">Добавляй готовые превью перетаскиванием, заполняй карточки и публикуй их прямо в репозиторий. После коммита GitHub Actions обновит публичную галерею.</p>
+
+<section class="panel">
+  <h2>1. Подключение GitHub</h2>
+  <div class="security"><strong>Безопасность.</strong> Эта страница не хранит токен в браузере и не отправляет его никуда, кроме api.github.com. Токен держится только в памяти открытой вкладки. Не вставляй сюда токены с доступом ко всем репозиториям.</div>
+  <div class="token-row" style="margin-top:13px">
+    <div class="field"><label for="token">Fine-grained Personal Access Token</label><input id="token" type="password" autocomplete="off" placeholder="github_pat_…"></div>
+    <button id="connect" class="btn primary">Подключить</button>
+    <button id="disconnect" class="btn" disabled>Отключить</button>
+  </div>
+  <p class="help">Токен должен быть ограничен только репозиторием mobigametim-bit/gallery_fraktals и иметь Contents: Read and write. Для создания: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained tokens</a>.</p>
+  <div id="authStatus" class="status">Не подключено.</div>
+</section>
+
+<section class="panel">
+  <h2>2. Добавление работ</h2>
+  <p class="help">Загружай только превью для публичной галереи, не оригиналы, которые продаются на Getly. Поддерживаются JPG, PNG и WebP, до 8 МБ на изображение. Можно добавить несколько файлов за один раз.</p>
+  <div id="drop" class="drop" style="margin-top:13px">
+    <strong>Перетащи изображения сюда</strong>
+    <p>или выбери файлы с компьютера</p>
+    <label class="btn primary" for="files">Выбрать изображения</label>
+    <input id="files" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple>
+  </div>
+  <div id="queue" class="queue"></div>
+  <div class="row" style="margin-top:14px">
+    <button id="publish" class="btn primary" disabled>Опубликовать выбранные работы</button>
+    <button id="clearQueue" class="btn" disabled>Очистить очередь</button>
+    <span id="queueCount" class="help">Очередь пуста.</span>
+  </div>
+  <div id="publishStatus" class="status"></div>
+</section>
+
+<section class="panel">
+  <h2>3. Уже опубликованные работы</h2>
+  <p class="help">Удаление убирает карточку из каталога, но не удаляет сам preview-файл из GitHub — так случайно не потеряются изображения.</p>
+  <div id="published" class="published"><div class="help">Сначала подключи GitHub.</div></div>
+  <div id="publishedStatus" class="status"></div>
+</section>
+
+<section class="panel">
+  <h2>4. Донаты и ссылки</h2>
+  <div class="grid2">
+    <div class="field"><label for="donationUrl">Ссылка на страницу донатов</label><input id="donationUrl" type="url" placeholder="https://…"></div>
+    <div class="field"><label for="storeUrl">Магазин Getly</label><input id="storeUrl" type="url" placeholder="https://www.getly.store/…"></div>
+    <div class="field"><label for="instagramUrl">Instagram</label><input id="instagramUrl" type="url" placeholder="https://instagram.com/…"></div>
+    <div class="field"><label for="pinterestUrl">Pinterest</label><input id="pinterestUrl" type="url" placeholder="https://pinterest.com/…"></div>
+  </div>
+  <div class="divider"></div>
+  <div class="grid2">
+    <div class="field"><label for="qrFile">QR-код донатов (PNG/JPG/WebP, до 4 МБ)</label><input id="qrFile" type="file" accept="image/png,image/jpeg,image/webp"></div>
+    <div class="field"><label>Текущий QR</label><div class="row"><img id="qrPreview" alt="QR preview" style="width:76px;height:76px;object-fit:contain;background:#fff;border-radius:8px;padding:5px"><span id="qrPath" class="help">assets/donations/donation-qr.png</span></div></div>
+  </div>
+  <div class="row" style="margin-top:13px"><button id="saveSettings" class="btn primary" disabled>Сохранить настройки</button></div>
+  <div id="settingsStatus" class="status"></div>
+</section>
+<div class="footer">Fractal Worlds Admin · Репозиторий: mobigametim-bit/gallery_fraktals · Ветка публикации: main</div>
+</main>
+<script>
+(function(){
+'use strict';
+const REPO='mobigametim-bit/gallery_fraktals',BRANCH='main',API='https://api.github.com';
+let token='',works=[],worksSha='',settings={},settingsSha='',queue=[],busy=false;
+const $=id=>document.getElementById(id);
+function status(id,msg,type=''){const el=$(id);el.textContent=msg;el.className='status'+(type?' '+type:'');}
+function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function bytesToBase64(buffer){const bytes=new Uint8Array(buffer);let binary='';const step=0x8000;for(let i=0;i<bytes.length;i+=step)binary+=String.fromCharCode.apply(null,bytes.subarray(i,Math.min(i+step,bytes.length)));return btoa(binary);}
+function decodeBase64Utf8(value){const raw=atob(value.replace(/\s/g,''));const bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);return new TextDecoder().decode(bytes);}
+async function api(path,options={}){
+ const res=await fetch(API+path,{method:options.method||'GET',headers:{'Accept':'application/vnd.github+json','Authorization:'+'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28',...(options.body?{'Content-Type':'application/json'}:{})},body:options.body?JSON.stringify(options.body):undefined});
+ let data={};try{data=await res.json();}catch(e){}
+ if(!res.ok){const message=data.message||('HTTP '+res.status);throw new Error(message+(res.status===403?' — проверь права токена и лимит GitHub API.':''));}
+ return data;
+}
+const filePath=p=>p.split('/').map(encodeURIComponent).join('/');
+async function getRepoFile(path){return api('/repos/'+REPO+'/contents/'+filePath(path)+'?ref='+encodeURIComponent(BRANCH));}
+async function saveRepoFile(path,content,message,sha){const body={message,content:bytesToBase64(new TextEncoder().encode(content)),branch:BRANCH};if(sha)body.sha=sha;return api('/repos/'+REPO+'/contents/'+filePath(path),{method:'PUT',body});}
+async function saveBinary(path,file,message,sha){const body={message,content:bytesToBase64(await file.arrayBuffer()),branch:BRANCH};if(sha)body.sha=sha;return api('/repos/'+REPO+'/contents/'+filePath(path),{method:'PUT',body});}
+function slug(s){return String(s||'asset').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,55)||'asset';}
+function validHttps(v){if(!v)return '';try{const u=new URL(v);return u.protocol==='https:'?u.href:'';}catch(e){return '';}}
+async function readManifest(){const f=await getRepoFile('data/works.json');worksSha=f.sha;const parsed=JSON.parse(decodeBase64Utf8(f.content));works=Array.isArray(parsed)?parsed:(parsed.items||[]);return works;}
+async function readSettings(){const f=await getRepoFile('data/settings.json');settingsSha=f.sha;settings=JSON.parse(decodeBase64Utf8(f.content));$('donationUrl').value=settings.donationUrl||'';$('storeUrl').value=settings.getlyStoreUrl||'';$('instagramUrl').value=settings.instagramUrl||'';$('pinterestUrl').value=settings.pinterestUrl||'';const qr=settings.donationQr||'assets/donations/donation-qr.png';$('qrPath').textContent=qr;$('qrPreview').src=qr+'?v='+Date.now();}
+async function connect(){
+ const supplied=$('token').value.trim();if(!supplied){status('authStatus','Вставь токен GitHub.','err');return;}
+ token=supplied;status('authStatus','Проверяю токен и доступ к репозиторию…');
+ try{const user=await api('/user');await readManifest();await readSettings();$('disconnect').disabled=false;$('publish').disabled=false;$('saveSettings').disabled=false;status('authStatus','Подключено как '+user.login+'. Доступ к '+REPO+' подтверждён.','ok');renderPublished();}
+ catch(e){token='';$('disconnect').disabled=true;$('publish').disabled=true;$('saveSettings').disabled=true;status('authStatus','Не удалось подключиться: '+e.message,'err');}
+}
+function disconnect(){token='';$('token').value='';works=[];worksSha='';settings={};settingsSha='';$('disconnect').disabled=true;$('publish').disabled=true;$('saveSettings').disabled=true;renderPublished();status('authStatus','Токен очищен из памяти страницы.');}
+function imageInfo(file){return new Promise(resolve=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{resolve({url,width:img.naturalWidth,height:img.naturalHeight});};img.onerror=()=>resolve({url,width:0,height:0});img.src=url;});}
+async function addFiles(fileList){
+ const files=Array.from(fileList||[]);for(const file of files){
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){status('publishStatus','Пропущен '+file.name+': нужен JPG, PNG или WebP.','err');continue;}
+  if(file.size>8*1024*1024){status('publishStatus','Пропущен '+file.name+': превью больше 8 МБ. Уменьши файл.','err');continue;}
+  const info=await imageInfo(file),base=file.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ');
+  const ratio=info.width&&info.height?info.width/info.height:.75;
+  const format=ratio<.88?'phone':ratio>1.12?'desktop':'square';
+  const resolution=info.width&&info.height?info.width+'×'+info.height:(format==='phone'?'2160×3840':format==='desktop'?'3840×2160':'2000×2000');
+  queue.push({file,previewUrl:info.url,title:base,collection:'',format,resolution,description:'Авторские фрактальные обои.',getlyUrl:'',tags:'',featured:false});
+ }
+ renderQueue();
+}
+function renderQueue(){
+ $('queue').innerHTML=queue.map((q,i)=>'<article class="queue-item"><img class="thumb" src="'+q.previewUrl+'" alt=""><div><div class="q-head"><span class="q-name">'+escapeHtml(q.file.name)+' · '+(q.file.size/1024/1024).toFixed(2)+' МБ</span><button class="btn danger" data-remove="'+i+'" type="button">Убрать</button></div><div class="grid2"><div class="field"><label>Название работы</label><input data-i="'+i+'" data-field="title" value="'+escapeHtml(q.title)+'"></div><div class="field"><label>Коллекция (необязательно)</label><input data-i="'+i+'" data-field="collection" value="'+escapeHtml(q.collection)+'" placeholder="Cosmic Depths"></div><div class="field"><label>Формат</label><select data-i="'+i+'" data-field="format"><option value="phone" '+(q.format==='phone'?'selected':'')+'>Телефон</option><option value="desktop" '+(q.format==='desktop'?'selected':'')+'>Компьютер</option><option value="square" '+(q.format==='square'?'selected':'')+'>Квадрат</option></select></div><div class="field"><label>Разрешение</label><input data-i="'+i+'" data-field="resolution" value="'+escapeHtml(q.resolution)+'"></div><div class="field"><label>Ссылка на Getly (необязательно)</label><input data-i="'+i+'" data-field="getlyUrl" type="url" value="'+escapeHtml(q.getlyUrl)+'" placeholder="https://www.getly.store/..."></div><div class="field"><label>Теги через запятую (необязательно)</label><input data-i="'+i+'" data-field="tags" value="'+escapeHtml(q.tags)+'" placeholder="purple, abstract, 4k"></div><div class="field" style="grid-column:1/-1"><label>Описание</label><textarea data-i="'+i+'" data-field="description">'+escapeHtml(q.description)+'</textarea></div></div><label class="inline-check" style="margin-top:8px"><input type="checkbox" data-i="'+i+'" data-field="featured" '+(q.featured?'checked':'')+'> Показывать выше остальных</label></div></article>').join('');
+ $('queueCount').textContent=queue.length?('В очереди: '+queue.length):'Очередь пуста.';$('publish').disabled=!token||!queue.length||busy;$('clearQueue').disabled=!queue.length;
+ Array.from($('queue').querySelectorAll('[data-field]')).forEach(el=>{const fn=()=>{const q=queue[Number(el.dataset.i)];q[el.dataset.field]=el.type==='checkbox'?el.checked:el.value;};el.addEventListener('input',fn);el.addEventListener('change',fn);});
+ Array.from($('queue').querySelectorAll('[data-remove]')).forEach(el=>el.addEventListener('click',()=>{const q=queue.splice(Number(el.dataset.remove),1)[0];if(q)URL.revokeObjectURL(q.previewUrl);renderQueue();}));
+}
+function renderPublished(){
+ $('published').innerHTML=works.length?works.map((w,i)=>'<div class="pub-item"><img src="'+escapeHtml(w.preview||'')+'" alt=""><div class="meta"><strong>'+escapeHtml(w.title||w.id)+'</strong><small>'+escapeHtml(w.collection||'Без коллекции')+' · '+escapeHtml(w.format||'')+' · '+escapeHtml(w.resolution||'')+'</small></div><button class="btn danger" data-delete="'+i+'" type="button">Убрать</button></div>').join(''):'<div class="help">Пока опубликованных работ нет. Добавь первые превью выше.</div>';
+ Array.from($('published').querySelectorAll('[data-delete]')).forEach(el=>el.addEventListener('click',async()=>{if(!confirm('Убрать карточку из публичной галереи? Файл изображения останется в репозитории.'))return;const idx=Number(el.dataset.delete);works.splice(idx,1);try{const result=await saveRepoFile('data/works.json',JSON.stringify({items:works},null,2),'Remove gallery item from manifest',worksSha);worksSha=result.content.sha;renderPublished();status('publishedStatus','Карточка убрана из публичной галереи. Файл превью сохранён.','ok');}catch(e){status('publishedStatus','Ошибка удаления карточки: '+e.message,'err');await readManifest();renderPublished();}}));
+}
+async function publishQueue(){
+ if(busy||!token||!queue.length)return;busy=true;renderQueue();status('publishStatus','Готовлю загрузку…');
+ try{
+  await readManifest();
+  const added=[];
+  for(let i=0;i<queue.length;i++){
+   const q=queue[i];if(!q.title.trim())throw new Error('Заполни название работы в каждой карточке.');
+   const ext=q.file.name.split('.').pop().toLowerCase(),safeExt=['jpg','jpeg','png','webp'].includes(ext)?ext:'jpg';
+   const base=slug(q.title),stamp=Date.now().toString(36)+'-'+i.toString(36),filename=base+'-'+stamp+'.'+safeExt,path='assets/previews/'+filename;
+   status('publishStatus','Загружаю превью '+(i+1)+' из '+queue.length+': '+q.file.name+'…');
+   await saveBinary(path,q.file,'Add gallery preview '+filename);
+   const id=base+'-'+stamp;
+   const url=validHttps(q.getlyUrl);
+   added.push({id,title:q.title.trim(),collection:q.collection.trim(),format:q.format,resolution:q.resolution.trim(),preview:path,getlyUrl:url,description:q.description.trim(),tags:q.tags.split(',').map(x=>x.trim()).filter(Boolean),featured:!!q.featured,date:new Date().toISOString().slice(0,10)});
+  }
+  const combined=works.concat(added);
+  status('publishStatus','Сохраняю каталог галереи…');
+  const result=await saveRepoFile('data/works.json',JSON.stringify({items:combined},null,2),'Publish '+added.length+' Fractal Worlds item(s)',worksSha);
+  works=combined;worksSha=result.content.sha;queue.forEach(q=>URL.revokeObjectURL(q.previewUrl));queue=[];renderQueue();renderPublished();
+  status('publishStatus','Опубликовано: '+added.length+' работ. GitHub Actions начнёт обновление сайта.','ok');
+ }catch(e){status('publishStatus','Ошибка: '+e.message+' Если превью уже загрузились, но каталог не обновился, повтори подключение и публикацию; лишние файлы можно будет убрать позже.','err');}
+ finally{busy=false;renderQueue();}
+}
+async function saveSettings(){
+ if(busy||!token)return;busy=true;$('saveSettings').disabled=true;status('settingsStatus','Сохраняю настройки…');
+ try{
+  await readSettings();
+  let qrPath=settings.donationQr||'assets/donations/donation-qr.png';
+  const qr=$('qrFile').files[0];
+  if(qr){
+   if(!['image/png','image/jpeg','image/webp'].includes(qr.type)||qr.size>4*1024*1024)throw new Error('QR должен быть PNG/JPG/WebP не больше 4 МБ.');
+   let sha;try{const existing=await getRepoFile(qrPath);sha=existing.sha;}catch(e){}
+   await saveBinary(qrPath,qr,'Update donation QR image',sha);
+  }
+  const next={donationQr:qrPath,donationUrl:validHttps($('donationUrl').value.trim()),getlyStoreUrl:validHttps($('storeUrl').value.trim()),instagramUrl:validHttps($('instagramUrl').value.trim()),pinterestUrl:validHttps($('pinterestUrl').value.trim())};
+  const result=await saveRepoFile('data/settings.json',JSON.stringify(next,null,2),'Update Fractal Worlds gallery settings',settingsSha);settings=next;settingsSha=result.content.sha;$('qrPath').textContent=qrPath;$('qrPreview').src=qrPath+'?v='+Date.now();$('qrFile').value='';
+  status('settingsStatus','Настройки сохранены.','ok');
+ }catch(e){status('settingsStatus','Не удалось сохранить: '+e.message,'err');}
+ finally{busy=false;$('saveSettings').disabled=!token;}
+}
+$('connect').addEventListener('click',connect);$('disconnect').addEventListener('click',disconnect);
+$('files').addEventListener('change',e=>addFiles(e.target.files));$('publish').addEventListener('click',publishQueue);
+$('clearQueue').addEventListener('click',()=>{queue.forEach(q=>URL.revokeObjectURL(q.previewUrl));queue=[];renderQueue();});
+$('saveSettings').addEventListener('click',saveSettings);
+const drop=$('drop');['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag');}));['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag');}));drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+renderQueue();
+})();
+</script>
+</body>
+</html>
